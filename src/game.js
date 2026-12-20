@@ -3,6 +3,7 @@
 import { CODON_TABLE, DNA_BASES } from "./dna.js";
 import { LEVELS } from "./levels.js";
 import { dnaWarriorSvg } from "./characters.js";
+import { mountBackground } from "./background.js";
 
 const state = {
   levelIndex: 0,
@@ -209,6 +210,8 @@ function formatAnswer(puzzle) {
   if (Array.isArray(puzzle.answer)) return puzzle.answer.join(", ");
   return String(puzzle.answer);
 }
+
+mountBackground();
 
 if (state.character) {
   renderLevel();

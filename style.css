@@ -3,7 +3,8 @@
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
-  background: #0f2027;
+  background: linear-gradient(160deg, #0f2027 0%, #203a43 55%, #2c5364 100%);
+  background-attachment: fixed;
   color: #e8f0f2;
   display: flex;
   justify-content: center;
@@ -183,3 +184,31 @@ body {
 }
 
 .game-title { margin: 0 0 8px; }
+
+/* Floating background decorations. */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#app { position: relative; z-index: 1; }
+
+.bg-item {
+  position: absolute;
+  opacity: 0.85;
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+.bg-item svg { width: 100%; height: auto; display: block; }
+
+@keyframes float-slow {
+  0%, 100% { transform: translate(0, 0) rotate(-4deg); }
+  50% { transform: translate(6px, -16px) rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-item { animation: none; }
+}
