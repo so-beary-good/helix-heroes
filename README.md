@@ -1,6 +1,7 @@
 # DNA Quest
 
 A browser game that teaches biology and DNA through four short levels.
+Pick a cute DNA warrior (sword, spear or shield) to play as.
 
 ## Run
 

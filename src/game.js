@@ -2,6 +2,7 @@
 
 import { CODON_TABLE, DNA_BASES } from "./dna.js";
 import { LEVELS } from "./levels.js";
+import { dnaWarriorSvg } from "./characters.js";
 
 const state = {
   levelIndex: 0,
@@ -9,6 +10,7 @@ const state = {
   streak: 0,
   puzzle: null,
   built: "", // player-built sequence for pairing/transcription levels
+  character: null, // chosen DNA warrior: "sword" | "spear" | "shield"
 };
 
 const app = document.getElementById("app");
@@ -23,6 +25,11 @@ function el(tag, className, text) {
 function renderHeader() {
   const header = el("header", "hud");
   const level = LEVELS[state.levelIndex];
+  if (state.character) {
+    const badge = el("span", "hud-character");
+    badge.innerHTML = dnaWarriorSvg(state.character);
+    header.append(badge);
+  }
   header.append(
     el("span", "hud-item", `Level ${state.levelIndex + 1}/${LEVELS.length}: ${level.title}`),
     el("span", "hud-item", `Score: ${state.score}`),
@@ -147,6 +154,32 @@ const RENDERERS = {
   mutation: renderMutation,
 };
 
+const CHARACTERS = [
+  { id: "sword", name: "Sword", tag: "slash slash!" },
+  { id: "spear", name: "Spear", tag: "stab stab!" },
+  { id: "shield", name: "Shield", tag: "block block!" },
+];
+
+function renderCharacterSelect() {
+  const section = el("section", "level character-select");
+  section.append(el("h2", null, "Choose your DNA warrior"));
+  section.append(el("p", "prompt", "Every hero starts as a double helix. Pick your weapon!"));
+  const cards = el("div", "character-cards");
+  for (const c of CHARACTERS) {
+    const card = el("button", "character-card");
+    const pic = el("span", "character-pic");
+    pic.innerHTML = dnaWarriorSvg(c.id);
+    card.append(pic, el("span", "character-name", c.name), el("span", "character-tag", c.tag));
+    card.addEventListener("click", () => {
+      state.character = c.id;
+      renderLevel();
+    });
+    cards.append(card);
+  }
+  section.append(cards);
+  app.replaceChildren(section);
+}
+
 function renderLevel() {
   const level = LEVELS[state.levelIndex];
   state.puzzle = level.generate(Math.random);
@@ -176,4 +209,8 @@ function formatAnswer(puzzle) {
   return String(puzzle.answer);
 }
 
-renderLevel();
+if (state.character) {
+  renderLevel();
+} else {
+  renderCharacterSelect();
+}
