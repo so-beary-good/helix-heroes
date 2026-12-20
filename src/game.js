@@ -1,4 +1,4 @@
-// DNA Quest — game UI controller.
+// Helix Heroes — game UI controller.
 
 import { CODON_TABLE, DNA_BASES } from "./dna.js";
 import { LEVELS } from "./levels.js";
@@ -162,6 +162,7 @@ const CHARACTERS = [
 
 function renderCharacterSelect() {
   const section = el("section", "level character-select");
+  section.append(el("h1", "game-title", "Helix Heroes"));
   section.append(el("h2", null, "Choose your DNA warrior"));
   section.append(el("p", "prompt", "Every hero starts as a double helix. Pick your weapon!"));
   const cards = el("div", "character-cards");

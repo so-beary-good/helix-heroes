@@ -1,4 +1,4 @@
-// Level definitions for DNA Quest. Each level generates a puzzle and
+// Level definitions for Helix Heroes. Each level generates a puzzle and
 // validates the player's answer against the DNA logic in dna.js.
 
 import {

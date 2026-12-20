@@ -1,4 +1,4 @@
-// DNA and RNA sequence logic for DNA Quest.
+// DNA and RNA sequence logic for Helix Heroes.
 
 export const DNA_BASES = ["A", "T", "G", "C"];
 export const RNA_BASES = ["A", "U", "G", "C"];

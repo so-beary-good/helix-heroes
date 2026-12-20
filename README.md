@@ -1,4 +1,4 @@
-# DNA Quest
+# Helix Heroes
 
 A browser game that teaches biology and DNA through four short levels.
 Pick a cute DNA warrior (sword, spear or shield) to play as.
@@ -6,7 +6,7 @@ Pick a cute DNA warrior (sword, spear or shield) to play as.
 ## Run
 
 ```bash
-cd projects/dna-quest
+cd projects/helix-heroes
 npx serve .          # or: python3 -m http.server 8080
 ```
 

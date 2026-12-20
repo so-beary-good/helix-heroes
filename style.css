@@ -176,3 +176,10 @@ body {
 
 .character-name { font-size: 1.1rem; font-weight: 700; }
 .character-tag { color: #9fd8c8; font-size: 0.85rem; }
+
+/* Offset shade on buttons, to the right and bottom. */
+.base, .btn, .position, .character-card {
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.game-title { margin: 0 0 8px; }
