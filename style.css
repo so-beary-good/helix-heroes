@@ -1,0 +1,214 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: linear-gradient(160deg, #0f2027 0%, #203a43 55%, #2c5364 100%);
+  background-attachment: fixed;
+  color: #e8f0f2;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+#app {
+  max-width: 640px;
+  width: 100%;
+  padding: 24px 16px;
+}
+
+.hud {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.hud-item {
+  background: #143a4a;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+.level h2 { margin: 0 0 8px; }
+
+.prompt { color: #9fd8c8; line-height: 1.5; }
+
+.sequence {
+  font-family: ui-monospace, monospace;
+  font-size: 1.4rem;
+  letter-spacing: 0.3em;
+  background: #143a4a;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+.builder { margin-top: 16px; }
+
+.builder-display {
+  font-family: ui-monospace, monospace;
+  font-size: 1.4rem;
+  letter-spacing: 0.3em;
+  min-height: 2rem;
+  color: #ffd166;
+  margin-bottom: 12px;
+}
+
+.builder-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.base {
+  width: 48px;
+  height: 48px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #0f2027;
+}
+
+.base-a { background: #6ee7b7; }
+.base-t { background: #fca5a5; }
+.base-u { background: #fca5a5; }
+.base-g { background: #fcd34d; }
+.base-c { background: #93c5fd; }
+
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #2a4d5f;
+  color: #e8f0f2;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.btn-primary { background: #14b8a6; color: #0f2027; font-weight: 700; }
+
+.codon-chart { margin: 12px 0; }
+.codon-chart summary { cursor: pointer; color: #9fd8c8; }
+
+.codon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 4px;
+  margin-top: 8px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+}
+
+.codon { background: #143a4a; padding: 4px 8px; border-radius: 4px; }
+
+.codon-rows { display: flex; flex-direction: column; gap: 8px; margin: 16px 0; }
+
+.codon-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.codon-label {
+  font-family: ui-monospace, monospace;
+  font-size: 1.2rem;
+  font-weight: 700;
+  width: 3ch;
+}
+
+.codon-row select {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #2a4d5f;
+  background: #143a4a;
+  color: #e8f0f2;
+  font-size: 1rem;
+  flex: 1;
+}
+
+.position-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 16px; }
+
+.position {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #2a4d5f;
+  border-radius: 6px;
+  background: #143a4a;
+  color: #e8f0f2;
+  cursor: pointer;
+}
+
+.position:hover { background: #2a4d5f; }
+
+.feedback {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.feedback.correct { background: #065f46; }
+.feedback.wrong { background: #7f1d1d; }
+
+.hud-character { width: 40px; height: 40px; display: inline-flex; }
+.hud-character svg { width: 100%; height: 100%; }
+
+.character-cards { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; }
+
+.character-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: #143a4a;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  color: #e8f0f2;
+  width: 140px;
+}
+
+.character-card:hover { border-color: #14b8a6; transform: translateY(-2px); }
+
+.character-pic { width: 96px; height: 96px; }
+.character-pic svg { width: 100%; height: 100%; }
+
+.character-name { font-size: 1.1rem; font-weight: 700; }
+.character-tag { color: #9fd8c8; font-size: 0.85rem; }
+
+/* Offset shade on buttons, to the right and bottom. */
+.base, .btn, .position, .character-card {
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.game-title { margin: 0 0 8px; }
+
+/* Floating background decorations. */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#app { position: relative; z-index: 1; }
+
+.bg-item {
+  position: absolute;
+  opacity: 0.85;
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+.bg-item svg { width: 100%; height: auto; display: block; }
+
+@keyframes float-slow {
+  0%, 100% { transform: translate(0, 0) rotate(-4deg); }
+  50% { transform: translate(6px, -16px) rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-item { animation: none; }
+}
